@@ -728,6 +728,7 @@ background: #036;;
   line-height: 120%;
   letter-spacing: -0.02em;
   color: var(--click-blue-conf);
+  width: fit-content;
 }
 
 .documents__icon {
@@ -908,6 +909,7 @@ background: #036;;
 .archive__file-link {
   display: flex;
   align-items: center;
+  width: fit-content;
   gap: 8px;
   font-family: var(--font-family), sans-serif;
   font-weight: 400;
@@ -1132,6 +1134,7 @@ color: #004a94;
 .contacts__line {
   display: flex;
   align-items: center;
+  width: fit-content;
   gap: 4px;
   font-family: var(--font-family), sans-serif;
   font-weight: 400;
@@ -1200,7 +1203,8 @@ color: #004a94;
 }
 .footer__question,
 .footer__email,
-.footer__policy{
+.footer__policy
+{
 width: fit-content;
 }
 
