@@ -5,8 +5,12 @@ function init() {
   var mapSwitcher = confFrame.id;
   var pageLanguage = document.documentElement.lang;
 
+   var mfcCoords = [59.94359, 30.230429];
+  var spmiCoords = [59.929983, 30.268689];
+  var defaultCenter = [59.937759, 30.235429];
+
   var myMap = new ymaps.Map("map", {
-    center: [59.937759, 30.235429],
+    center: defaultCenter,
     zoom: 12,
     controls: [], // Убираем стандартные контролы из массива
   });
@@ -24,6 +28,7 @@ function init() {
 
   switch (mapSwitcher) {
     case "full-map":
+      myMap.setCenter(defaultCenter, 12);
       var myGeoObjects = new ymaps.GeoObjectCollection(
         {},
         {
@@ -108,10 +113,11 @@ function init() {
       // myMap.setBounds(myGeoObjects.getBounds());
       break;
     case "mfc-only":
+      myMap.setCenter(mfcCoords, 13);
       if (pageLanguage == "ru") {
         myMap.geoObjects.add(
           new ymaps.Placemark(
-            [59.941759, 30.230429],
+            [59.941759, 30.23929],
             {
               balloonContentHeader: "Многофункциональный комплекс «Горный»",
               balloonContentBody:
@@ -148,6 +154,7 @@ function init() {
       }
       break;
     case "spmi-only":
+      myMap.setCenter(spmiCoords, 13);
       if (pageLanguage == "ru") {
         myMap.geoObjects.add(
           new ymaps.Placemark(
@@ -191,11 +198,11 @@ function init() {
       myMap.copyrights.add("© spmi.ru");
   }
 
-  if (mapSwitcher !== "full-map") {
-    const myBounds = [
-      [59.92898299999101, 30.23042899999997],
-      [59.94175899999099, 30.26868899999998],
-    ];
-    myMap.setBounds(myBounds);
-  }
+  // if (mapSwitcher !== "full-map") {
+  //   const myBounds = [
+  //     [59.92898299999101, 30.23042899999997],
+  //     [59.94175899999099, 30.26868899999998],
+  //   ];
+  //   myMap.setBounds(myBounds);
+  // }
 }
